@@ -1,0 +1,75 @@
+name: Site and web app
+
+# Builds the NutriAI Flutter web app from DiegoUC3M/nutriAI (master) into app/
+# and checks the site's links and food counts.
+# Pull requests only check. On main, the build is committed to app/ so that
+# GitHub Pages serves it at https://diegouc3m.github.io/nutriai-web/app/.
+# The daily run picks up new nutriAI releases.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out nutriAI
+        uses: actions/checkout@v4
+        with:
+          repository: DiegoUC3M/nutriAI
+          ref: master
+          path: _nutriai
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.8'
+
+      - name: Build the web app
+        working-directory: _nutriai
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter build web --release --no-pub --base-href /nutriai-web/app/ --no-web-resources-cdn
+
+      - name: Copy the build into app/
+        run: |
+          rm -rf app
+          cp -R _nutriai/build/web app
+          echo "NUTRIAI_SHA=$(git -C _nutriai rev-parse --short HEAD)" >> "$GITHUB_ENV"
+
+      - name: Check the site
+        run: python3 scripts/check_site.py --require-app --nutriai _nutriai
+
+      - name: Commit app/ to main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A app
+          if git diff --cached --quiet; then
+            echo "app/ is already up to date"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update app/ from nutriAI@${NUTRIAI_SHA}"
+          git push
+          # Commits pushed with GITHUB_TOKEN may not start a Pages build on their own.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Could not request a Pages build"
