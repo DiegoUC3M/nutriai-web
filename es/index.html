@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NutriAI — Tu planificador de dietas personalizado</title>
+  <meta name="description" content="NutriAI crea tu dieta personalizada y tu lista de la compra según tu cuerpo, tus objetivos y lo que te gusta comer. Gratis, sin registro y sin suscripciones.">
+  <link rel="canonical" href="https://diegouc3m.github.io/nutriai-web/es/">
+  <link rel="alternate" hreflang="en" href="https://diegouc3m.github.io/nutriai-web/">
+  <link rel="alternate" hreflang="es" href="https://diegouc3m.github.io/nutriai-web/es/">
+  <link rel="alternate" hreflang="x-default" href="https://diegouc3m.github.io/nutriai-web/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+  <!-- ═══════════ NAVEGACIÓN ═══════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">Nutri<span>AI</span></a>
+      <ul class="nav-links">
+        <li><a href="#features">Funciones</a></li>
+        <li><a href="#how-it-works">Cómo funciona</a></li>
+        <li><a href="#science">Ciencia</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="../" class="lang-switch" hreflang="en" lang="en" title="View in English">EN</a>
+        <a href="../app/" class="btn btn-primary btn-sm">Abrir la app 🚀</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse"></span> Planificación nutricional inteligente
+          </div>
+          <h1>Come mejor.<br><span class="text-gradient">Vive mejor.</span></h1>
+          <p class="hero-desc">
+            NutriAI crea tu dieta personalizada según tu cuerpo, tus objetivos y lo que realmente te gusta comer
+            — con base científica, no a ojo. Responde unas preguntas y tu semana queda planificada.
+          </p>
+          <div class="hero-actions">
+            <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.dfdevstudio.nutriai&amp;hl=es" target="_blank" rel="noopener">
+              <img src="https://play.google.com/intl/es_es/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play" width="212" height="82">
+            </a>
+            <a href="../app/" class="btn btn-secondary btn-lg">
+              <span class="btn-icon">⚡</span> Pruébala en el navegador
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value text-gradient">+100</div>
+              <div class="hero-stat-label">Alimentos reales</div>
+            </div>
+            <div>
+              <div class="hero-stat-value text-gradient-green">10</div>
+              <div class="hero-stat-label">Grupos de alérgenos</div>
+            </div>
+            <div>
+              <div class="hero-stat-value" style="color: var(--accent);">∞</div>
+              <div class="hero-stat-label">Combinaciones de menú</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-header">
+                <h3>📋 Día 1</h3>
+                <p>Tu plan personalizado</p>
+              </div>
+              <div class="phone-macros">
+                <div class="phone-macro cal"><div class="val">2.150</div><div class="lbl">kcal</div></div>
+                <div class="phone-macro pro"><div class="val">165 g</div><div class="lbl">Proteína</div></div>
+                <div class="phone-macro car"><div class="val">240 g</div><div class="lbl">Hidratos</div></div>
+                <div class="phone-macro fat"><div class="val">68 g</div><div class="lbl">Grasa</div></div>
+              </div>
+              <div class="phone-meal">
+                <h4>🌅 Desayuno</h4>
+                <div class="phone-meal-item">Avena con plátano (80 g)<br>Huevos revueltos (120 g)<br>Arándanos (50 g)</div>
+              </div>
+              <div class="phone-meal">
+                <h4>🥗 Comida</h4>
+                <div class="phone-meal-item">Pollo a la plancha (180 g)<br>Arroz integral (150 g)<br>Brócoli al vapor (100 g)</div>
+              </div>
+              <div class="phone-meal">
+                <h4>🌙 Cena</h4>
+                <div class="phone-meal-item">Salmón al horno (160 g)<br>Verduras asadas (200 g)<br>Quinoa (80 g)</div>
+              </div>
+              <div class="phone-nav">
+                <div class="phone-nav-item active"><div class="phone-nav-icon">🍽️</div>Nutrición</div>
+                <div class="phone-nav-item"><div class="phone-nav-icon">🛒</div>Compra</div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card card-1">
+            <h5>✅ Sin alérgenos</h5>
+            <p>Gluten y lactosa filtrados</p>
+          </div>
+          <div class="float-card card-2">
+            <h5>🎯 Objetivo: ganar músculo</h5>
+            <p>+15 % de superávit calórico</p>
+          </div>
+          <div class="float-card card-3">
+            <h5>🛒 Lista de la compra</h5>
+            <p>24 productos ordenados</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FUNCIONES ═══════════ -->
+  <section class="section features-section" id="features">
+    <div class="container text-center">
+      <div class="section-label">Funciones</div>
+      <h2 class="section-title">Todo lo que necesitas para<br><span class="text-gradient">comer con un objetivo</span></h2>
+      <p class="section-subtitle">
+        NutriAI combina la ciencia de la nutrición con algoritmos inteligentes
+        para planificar comidas que se adaptan a tu vida, y no al revés.
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card blue">
+          <div class="feature-icon blue">🧬</div>
+          <h3>Macros con base científica</h3>
+          <p>Calcula tu metabolismo basal, tu gasto diario y tu reparto de macros según tus datos, tu actividad física y tu objetivo.</p>
+        </div>
+        <div class="feature-card green">
+          <div class="feature-icon green">🍽️</div>
+          <h3>Menús inteligentes</h3>
+          <p>Genera menús diarios completos de 3 a 6 comidas, con macros equilibrados, platos variados y gramajes exactos.</p>
+        </div>
+        <div class="feature-card purple">
+          <div class="feature-icon purple">🛡️</div>
+          <h3>Alergias bajo control</h3>
+          <p>10 grupos de alérgenos con ajuste alimento por alimento. Marca tus intolerancias una vez y tus menús serán siempre seguros.</p>
+        </div>
+        <div class="feature-card amber">
+          <div class="feature-icon amber">❤️</div>
+          <h3>Tus favoritos primero</h3>
+          <p>Elige los alimentos que te gustan. El algoritmo los prioriza sin perder el equilibrio nutricional.</p>
+        </div>
+        <div class="feature-card red">
+          <div class="feature-icon red">🛒</div>
+          <h3>Lista de la compra automática</h3>
+          <p>Agrupa todos los ingredientes de tu dieta por categoría, con cantidades estimadas para todas tus comidas.</p>
+        </div>
+        <div class="feature-card teal">
+          <div class="feature-icon teal">🔄</div>
+          <h3>Control de variedad</h3>
+          <p>Elige variedad baja, media o alta. Repite lo que te gusta o descubre combinaciones nuevas cada día.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CÓMO FUNCIONA ═══════════ -->
+  <section class="section" id="how-it-works">
+    <div class="container text-center">
+      <div class="section-label">Cómo funciona</div>
+      <h2 class="section-title">Tu plan en <span class="text-gradient">4 pasos</span></h2>
+      <p class="section-subtitle">
+        Sin formularios complicados ni contar calorías. Responde unas preguntas y NutriAI hace el resto.
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Tus preferencias</h3>
+          <p>Marca tus alergias, tus alimentos favoritos y los que prefieres evitar. Tu plan, tus reglas.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Tus objetivos</h3>
+          <p>Introduce tus datos o fija los macros a mano. Elige perder grasa, mantener peso o ganar músculo.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Genera tu dieta</h3>
+          <p>Elige de 1 a 30 días, las comidas al día y el nivel de variedad. NutriAI crea tu menú al instante.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h3>Compra y come</h3>
+          <p>Usa la lista de la compra generada, consigue tus ingredientes y empieza a comer mejor hoy mismo.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 56px;">
+        <a href="../app/" class="btn btn-green btn-lg">
+          <span class="btn-icon">🚀</span> Pruébala ya, es gratis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CIENCIA ═══════════ -->
+  <section class="section science-section" id="science">
+    <div class="container">
+      <div class="text-center">
+        <div class="section-label">La ciencia</div>
+        <h2 class="section-title">Basada en <span class="text-gradient">ciencia de la nutrición</span></h2>
+        <p class="section-subtitle">
+          Todos los cálculos de NutriAI siguen fórmulas contrastadas
+          y basadas en la evidencia que usan dietistas de todo el mundo.
+        </p>
+      </div>
+
+      <div class="science-grid">
+        <div class="science-card">
+          <h3>🧮 Calculadora de macros <span class="science-tag">Mifflin-St Jeor</span></h3>
+          <p>
+            Usamos la ecuación de Mifflin-St Jeor, la referencia para estimar el metabolismo basal,
+            junto con multiplicadores de actividad y ajustes según tu objetivo.
+          </p>
+          <ul class="science-list">
+            <li><span class="science-check">✓</span> Tiene en cuenta sexo, edad, peso y altura</li>
+            <li><span class="science-check">✓</span> 5 niveles de actividad (de sedentario a muy activo)</li>
+            <li><span class="science-check">✓</span> Según el objetivo: perder (−20 %), mantener o ganar (+15 %)</li>
+            <li><span class="science-check">✓</span> Proteína: de 1,8 a 2,2 g por kg de peso</li>
+            <li><span class="science-check">✓</span> Grasa: del 25 al 28 % de las calorías</li>
+            <li><span class="science-check">✓</span> El resto de calorías, para hidratos</li>
+          </ul>
+        </div>
+
+        <div class="science-card">
+          <h3>🍽️ Motor de menús <span class="science-tag">Con restricciones</span></h3>
+          <p>
+            El planificador usa un algoritmo con varias restricciones que respeta
+            tus preferencias y se ajusta a tus objetivos nutricionales.
+          </p>
+          <ul class="science-list">
+            <li><span class="science-check">✓</span> Filtro de alérgenos e intolerancias</li>
+            <li><span class="science-check">✓</span> Alimentos específicos para el desayuno</li>
+            <li><span class="science-check">✓</span> Cenas más ligeras y con más verdura</li>
+            <li><span class="science-check">✓</span> Raciones ajustadas a tus calorías</li>
+            <li><span class="science-check">✓</span> Variedad controlada entre días</li>
+            <li><span class="science-check">✓</span> Corrección automática si un macro del día se desvía más de 5 g</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ALIMENTOS ═══════════ -->
+  <section class="section">
+    <div class="container text-center">
+      <div class="section-label">Base de alimentos</div>
+      <h2 class="section-title"><span class="text-gradient">Más de 100 alimentos reales</span> con sus valores nutricionales</h2>
+      <p class="section-subtitle">
+        Cada alimento incluye macros por 100 g, alérgenos,
+        ración habitual y categoría.
+      </p>
+
+      <div class="food-categories">
+        <div class="food-cat">
+          <div class="food-cat-icon">🥩</div>
+          <h4>Proteínas</h4>
+          <p>Pollo, salmón, huevos, tofu y más</p>
+          <span class="count" data-food-category="protein">28 alimentos</span>
+        </div>
+        <div class="food-cat">
+          <div class="food-cat-icon">🌾</div>
+          <h4>Hidratos</h4>
+          <p>Arroz, pasta, avena, patata y más</p>
+          <span class="count" data-food-category="carb">13 alimentos</span>
+        </div>
+        <div class="food-cat">
+          <div class="food-cat-icon">🥑</div>
+          <h4>Grasas saludables</h4>
+          <p>Aceite de oliva, aguacate, frutos secos y semillas</p>
+          <span class="count" data-food-category="fat">13 alimentos</span>
+        </div>
+        <div class="food-cat">
+          <div class="food-cat-icon">🥬</div>
+          <h4>Verduras</h4>
+          <p>Brócoli, espinacas, pimiento y más</p>
+          <span class="count" data-food-category="vegetable">22 alimentos</span>
+        </div>
+        <div class="food-cat">
+          <div class="food-cat-icon">🍎</div>
+          <h4>Frutas</h4>
+          <p>Plátano, frutos rojos, kiwi y más</p>
+          <span class="count" data-food-category="fruit">19 alimentos</span>
+        </div>
+        <div class="food-cat">
+          <div class="food-cat-icon">🥛</div>
+          <h4>Lácteos</h4>
+          <p>Yogur griego, leche, kéfir y más</p>
+          <span class="count" data-food-category="dairy">9 alimentos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PREGUNTAS ═══════════ -->
+  <section class="section" id="faq">
+    <div class="container text-center">
+      <div class="section-label">Preguntas</div>
+      <h2 class="section-title">Preguntas <span class="text-gradient">frecuentes</span></h2>
+      <p class="section-subtitle" style="margin-bottom: 40px;">Todo lo que necesitas saber sobre NutriAI.</p>
+
+      <div class="faq-list" style="text-align: left;">
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ¿NutriAI es gratis?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            Sí. NutriAI es gratis, sin registro y sin suscripciones. Puedes generar todos los menús que quieras, guardar tus preferencias y crear listas de la compra sin pagar nada. La app de Android se financia con anuncios; la versión del navegador no muestra anuncios.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ¿Cómo se calculan los macros?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            NutriAI usa la ecuación de Mifflin-St Jeor para calcular tu metabolismo basal y lo ajusta según tu actividad física para obtener tu gasto energético diario. Según tu objetivo (perder grasa, mantener peso o ganar músculo), reparte las calorías entre proteína, hidratos y grasa siguiendo recomendaciones basadas en la evidencia.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ¿Puedo usarla si tengo alergias alimentarias?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            Sí. NutriAI tiene 10 grupos de alérgenos: gluten, lactosa, frutos secos, marisco, huevo, soja, pescado, semillas, apio y frutas. Además puedes hacer excepciones dentro de cada grupo; por ejemplo, marcar un pescado concreto como seguro aunque evites el pescado en general.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ¿En qué dispositivos funciona?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            NutriAI está disponible para Android en <a href="https://play.google.com/store/apps/details?id=com.dfdevstudio.nutriai&amp;hl=es" target="_blank" rel="noopener">Google Play</a>. También puedes <a href="../app/">probarla en el navegador</a> sin instalar nada. Las dos versiones guardan tus datos en tu dispositivo.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            ¿Se guardan mis menús?
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-answer">
+            Sí. Tus menús se guardan en tu dispositivo, así que puedes cerrar la app y volver cuando quieras sin perder tu plan. También puedes generar uno nuevo siempre que quieras.
+          </div>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        NutriAI es una herramienta de planificación alimentaria orientativa y no sustituye el asesoramiento de un dietista-nutricionista o médico.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════ CTA FINAL ═══════════ -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <h2>¿Listo para cambiar<br>cómo <span class="text-gradient">comes</span>?</h2>
+        <p>
+          Deja de improvisar y empieza a planificar. NutriAI crea tu dieta personalizada en segundos,
+          con macros, gramajes y lista de la compra.
+        </p>
+        <div class="cta-actions">
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.dfdevstudio.nutriai&amp;hl=es" target="_blank" rel="noopener">
+            <img src="https://play.google.com/intl/es_es/badges/static/images/badges/es_badge_web_generic.png" alt="Disponible en Google Play" width="212" height="82">
+          </a>
+          <a href="../app/" class="btn btn-primary btn-lg">
+            <span class="btn-icon">⚡</span> Abrir NutriAI gratis
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PIE ═══════════ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Nutri<span>AI</span></div>
+        <div class="footer-links">
+          <a href="#features">Funciones</a>
+          <a href="#science">Ciencia</a>
+          <a href="#faq">Preguntas</a>
+          <a href="../app/">Abrir la app</a>
+          <a href="https://play.google.com/store/apps/details?id=com.dfdevstudio.nutriai&amp;hl=es" target="_blank" rel="noopener">Google Play</a>
+          <a href="../privacy.html" hreflang="en">Política de privacidad (en inglés)</a>
+          <a href="../" hreflang="en" lang="en">English</a>
+        </div>
+        <div class="footer-copy">© 2026 NutriAI. Todos los derechos reservados.</div>
+        <div class="footer-legal">Google Play y el logotipo de Google Play son marcas de Google LLC.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+</body>
+</html>
