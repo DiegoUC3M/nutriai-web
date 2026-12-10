@@ -4,7 +4,7 @@
 Usage:
   python3 scripts/check_site.py                 # links and anchors (app/ optional)
   python3 scripts/check_site.py --require-app   # app/ must exist (after the web build)
-  python3 scripts/check_site.py --nutriai PATH  # food counts must match PATH/lib/data/food_database.dart
+  python3 scripts/check_site.py --nutriai PATH  # food counts must match nutriAI's catalog in PATH
 """
 import argparse
 import re
@@ -72,9 +72,31 @@ def check_links(page, parser, require_app):
     return errors
 
 
-def check_food_counts(nutriai):
+def nutriai_food_categories(nutriai):
+    """Category of every food in nutriAI.
+
+    Since 1.0.7 the catalog is SQL bundled with the app: the seed plus the
+    foods that later migrations insert. Older versions listed the foods in
+    lib/data/food_database.dart.
+    """
+    database_dir = Path(nutriai) / "assets" / "database"
+    seed = database_dir / "seed" / "foods.sql"
+    if seed.is_file():
+        scripts = [seed, *sorted((database_dir / "migrations").glob("*.sql"))]
+        return [
+            category
+            for script in scripts
+            for category in re.findall(
+                r"INSERT INTO foods \([^)]*\)\s*VALUES\s*\(\s*'[^']*',\s*'(?:[^']|'')*',\s*'(\w+)'",
+                script.read_text(encoding="utf-8"),
+            )
+        ]
     database = Path(nutriai) / "lib" / "data" / "food_database.dart"
-    real = Counter(re.findall(r"category:\s*FoodCategory\.(\w+)", database.read_text(encoding="utf-8")))
+    return re.findall(r"category:\s*FoodCategory\.(\w+)", database.read_text(encoding="utf-8"))
+
+
+def check_food_counts(nutriai):
+    real = Counter(nutriai_food_categories(nutriai))
     errors = []
     total = sum(real.values())
     if total < 100:
